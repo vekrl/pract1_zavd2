@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Software Developer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #F7F5F0;
+            --ink: #1A1915;
+            --muted: #8A8880;
+            --accent: #C84B31;
+            --border: #E0DDD8;
+            --card: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'DM Mono', monospace;
+            font-size: 14px;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 48px;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 18px;
+            color: var(--ink);
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 48px 80px;
+            max-width: 960px;
+        }
+
+        .hero-eyebrow {
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.2s;
+        }
+
+        .hero-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(52px, 7vw, 88px);
+            line-height: 1.05;
+            letter-spacing: -1.5px;
+            color: var(--ink);
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards 0.4s;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--muted);
+        }
+
+        .hero-desc {
+            max-width: 480px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards 0.6s;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards 0.8s;
+            transition: gap 0.2s;
+        }
+
+        .hero-cta:hover {
+            gap: 20px;
+        }
+
+        .hero-cta::after {
+            content: '→';
+        }
+
+        /* ── SECTION BASE ── */
+        section {
+            padding: 100px 48px;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 56px;
+        }
+
+        .section-label span {
+            color: var(--muted);
+            margin-right: 12px;
+        }
+
+        /* ── PROJECTS ── */
+        #projects .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2px;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 36px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: var(--accent);
+            transition: height 0.3s ease;
+        }
+
+        .project-card:hover::before {
+            height: 100%;
+        }
+
+        .project-card:hover {
+            background: #FDFCFA;
+            transform: translateY(-2px);
+        }
+
+        .project-tag {
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .project-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .project-desc {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .project-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            font-size: 10px;
+            padding: 3px 10px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            border-radius: 2px;
+        }
+
+        .project-link {
+            display: block;
+            margin-top: 24px;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 3px;
+            width: fit-content;
+            transition: border-color 0.2s;
+        }
+
+        .project-link:hover {
+            border-color: var(--ink);
+        }
+
+        /* ── SKILLS ── */
+        #skills .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 0;
+        }
+
+        .skill-group {
+            border: 1px solid var(--border);
+            padding: 32px;
+            margin: -1px 0 0 -1px;
+        }
+
+        .skill-group-title {
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-group-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .skill-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .skill-list li {
+            color: var(--muted);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-list li::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 48px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-left {
+            font-family: 'DM Serif Display', serif;
+            font-size: 16px;
+            color: var(--ink);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--ink);
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── SCROLL LINE ── */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: var(--accent);
+            z-index: 200;
+            transition: width 0.1s linear;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 640px) {
+            nav {
+                padding: 18px 24px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .hero,
+            section,
+            footer {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+
+            .hero-title {
+                font-size: 42px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="progress-bar" id="progress"></div>
+
+    <nav>
+        <a href="#" class="nav-logo">Veronika Kurylo</a>
+        <ul class="nav-links">
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="mailto:you@email.com">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <p class="hero-eyebrow">Software Developer</p>
+        <h1 class="hero-title">Building things<br>that <em>matter.</em></h1>
+        <p class="hero-desc">
+            I wanna be a software developer who cares about clean code, thoughtful architecture, and crafting experiences that
+            feel effortless to use.
+        </p>
+        <a href="#projects" class="hero-cta">View my work</a>
+    </div>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <p class="section-label"><span>01</span> Selected Work</p>
+        <div class="grid">
+
+            <div class="project-card reveal">
+                <p class="project-tag">Web App</p>
+                <h3 class="project-title">Project 1</h3>
+                <p class="project-desc">A full-stack task management app with real-time collaboration and smart
+                    prioritization features.</p>
+                <div class="project-stack">
+                    <span class="tag">React</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">PostgreSQL</span>
+                </div>
+                <a href="#" class="project-link">View project</a>
+            </div>
+
+            <div class="project-card reveal">
+                <p class="project-tag">API / Backend</p>
+                <h3 class="project-title">Project 2</h3>
+                <p class="project-desc">A RESTful API service for normalizing and streaming data between multiple
+                    third-party platforms.</p>
+                <div class="project-stack">
+                    <span class="tag">Python</span>
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">Redis</span>
+                </div>
+                <a href="#" class="project-link">View project</a>
+            </div>
+
+            <div class="project-card reveal">
+                <p class="project-tag">Open Source</p>
+                <h3 class="project-title">Project 3</h3>
+                <p class="project-desc">A command-line toolkit for developers — JSON formatting, URL parsing, hash
+                    generation, and more.</p>
+                <div class="project-stack">
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">CLI</span>
+                    <span class="tag">npm</span>
+                </div>
+                <a href="#" class="project-link">View on GitHub</a>
+            </div>
+
+            <div class="project-card reveal">
+                <p class="project-tag">Mobile</p>
+                <h3 class="project-title">Project 4</h3>
+                <p class="project-desc">A cross-platform productivity app using Pomodoro principles, built with
+                    offline-first architecture.</p>
+                <div class="project-stack">
+                    <span class="tag">React Native</span>
+                    <span class="tag">SQLite</span>
+                    <span class="tag">Expo</span>
+                </div>
+                <a href="#" class="project-link">View project</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <p class="section-label"><span>02</span> Skills &amp; Stack</p>
+        <div class="skills-grid">
+
+            <div class="skill-group reveal">
+                <p class="skill-group-title">Languages</p>
+                <ul class="skill-list">
+                    <li>English</li>
+                    <li>JavaScript / TypeScript</li>
+                    <li>Python</li>
+                    <li>SQL</li>
+                    <li>HTML / CSS</li>
+                </ul>
+            </div>
+
+            <div class="skill-group reveal">
+                <p class="skill-group-title">Frontend</p>
+                <ul class="skill-list">
+                    <li>React</li>
+                    <li>Next.js</li>
+                    <li>React Native</li>
+                    <li>Tailwind CSS</li>
+                </ul>
+            </div>
+
+            <div class="skill-group reveal">
+                <p class="skill-group-title">Backend</p>
+                <ul class="skill-list">
+                    <li>Node.js / Express</li>
+                    <li>FastAPI</li>
+                    <li>REST APIs</li>
+                    <li>GraphQL</li>
+                </ul>
+            </div>
+
+            <div class="skill-group reveal">
+                <p class="skill-group-title">Tools &amp; Infra</p>
+                <ul class="skill-list">
+                    <li>Git / GitHub</li>
+                    <li>Docker</li>
+                    <li>AWS / Vercel</li>
+                    <li>PostgreSQL / Redis</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p class="footer-left">Let's build something.</p>
+        <div class="footer-links">
+            <a href="mailto:you@email.com">Email</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
+            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll progress bar
+        const progress = document.getElementById('progress');
+        window.addEventListener('scroll', () => {
+            const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+            progress.style.width = pct + '%';
+        });
+
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((e, i) => {
+                if (e.isIntersecting) {
+                    setTimeout(() => e.target.classList.add('visible'), i * 80);
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
